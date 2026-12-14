@@ -1,24 +1,26 @@
-"""Entry for the make.fun bounty: What Your Phone Battery Really Thinks of You.
-
-The program writes a single deadpan line, spoken by a phone battery at
-three percent, to /output/entry.txt.
-"""
+"""Entry untuk bounty: suara baterai HP di sisa tiga persen."""
 
 import os
 
-ENTRY = (
-    "Three percent left. Six hours of morning-routine videos this week, "
-    "and you still woke up at noon."
+# Vonis baterai: satu baris final, ditulis apa adanya ke file output.
+ENTRY_TEXT = (
+    "Three percent left. Six hours of morning-routine videos "
+    "this week, and you still woke up at noon."
 )
 
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
-def main():
+def write_entry():
+    """Tulis baris entry ke /output/entry.txt dengan newline di akhir."""
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY + "\n")
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(ENTRY_TEXT + "\n")
+
+
+def main():
+    write_entry()
 
 
 if __name__ == "__main__":
